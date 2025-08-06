@@ -1,20 +1,17 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react'
+import { SafeAreaView } from 'react-native'
+import { ProviderEstudiante } from './context/contextestudiante'
+import ListaEstudiante from './componentes/listaestudiante'
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
+    //ProviderEstudiante: proveedor que hace que la lista de estudiantes esté disponible globalmente
+    <ProviderEstudiante> 
+      {/*SafeAreaView(Componente nativo): asegura que la vista no se superponga con áreas no seguras del dispositivo(como barra de estado).*/}  
+      <SafeAreaView> 
+        {/*ListaEstudiante (Componente consumidor): accede a los estudiantes usando el contexto para mostrarlos*/}
+        <ListaEstudiante />
+      </SafeAreaView>
+    </ProviderEstudiante>
+  )
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
